@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carnet virtual — Veterinaria Hogar Animal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container flex between center-v">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Hogar Animal" class="logo"> Veterinaria Hogar Animal
+      </a>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="citas.html">Citas</a>
+        <a class="active" href="carnet.html">Carnet</a>
+        <a href="consejos.html">Consejos</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a class="cta-img" href="citas.html" aria-label="Agendar cita">
+        <img src="btn-citas.png" alt="Agendar cita">
+      </a>
+    </div>
+  </header>
+
+  <section class="pagehead">
+    <div class="container">
+      <h1>Carnet virtual</h1>
+      <p class="muted">Completa los datos, se previsualizan al lado y puedes guardarlos.</p>
+    </div>
+  </section>
+
+  <main class="container section carnet-page">
+    <!-- Formulario -->
+    <form class="form" id="frmCarnet" method="post" enctype="multipart/form-data">
+      <h3>Datos del carnet</h3>
+
+      <label for="propietario">Propietario</label>
+      <input id="propietario" name="propietario" required>
+
+      <label for="nombre">Nombre de la mascota</label>
+      <input id="nombre" name="nombre" required>
+
+      <div class="grid cols-2 gap-12">
+        <div>
+          <label for="especie">Especie</label>
+          <select id="especie" name="especie">
+            <option>Perro</option><option>Gato</option><option>Otro</option>
+          </select>
+        </div>
+        <div>
+          <label for="sexo">Sexo</label>
+          <select id="sexo" name="sexo">
+            <option>Macho</option><option>Hembra</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid cols-2 gap-12">
+        <div>
+          <label for="raza">Raza / tipo</label>
+          <input id="raza" name="raza">
+        </div>
+        <div>
+          <label for="nacimiento">F. nacimiento</label>
+          <input id="nacimiento" name="nacimiento" type="date">
+        </div>
+      </div>
+
+      <label for="microchip">Microchip / ID</label>
+      <input id="microchip" name="microchip">
+
+      <label for="foto">Foto de la mascota</label>
+      <input id="foto" name="foto" type="file" accept="image/*">
+
+      <!-- === VACUNAS (se adapta a la especie) === -->
+      <fieldset class="form__group" style="margin-top:18px">
+        <legend style="font-weight:800; color:var(--primary)">Vacunas</legend>
+
+        <!-- Perro: 1ª, 2ª, 3ª, Antirrábica  |  Gato: 1ª, 2ª, Antirrábica -->
+        <div class="grid cols-2 gap-12">
+          <div>
+            <label id="lblV1" for="v1">1ª vacuna</label>
+            <input id="v1" name="v1" type="date" />
+          </div>
+          <div>
+            <label id="lblV2" for="v2">2ª vacuna</label>
+            <input id="v2" name="v2" type="date" />
+          </div>
+        </div>
+
+        <div class="grid cols-2 gap-12" id="rowV3">
+          <div>
+            <label id="lblV3" for="v3">3ª vacuna</label>
+            <input id="v3" name="v3" type="date" />
+          </div>
+          <div>
+            <label id="lblVR" for="vr">Antirrábica</label>
+            <input id="vr" name="vr" type="date" />
+          </div>
+        </div>
+
+        <p class="muted" id="vaxNote" style="margin-top:8px">
+          Esquema para perro: 1ª, 2ª, 3ª polivalente y antirrábica.
+        </p>
+      </fieldset>
+
+      <div class="form__row" style="margin-top:12px">
+        <button class="btn" type="submit" id="btnGuardar">Guardar</button>
+        <small id="saveMsg" class="muted" style="margin-left:10px;"></small>
+      </div>
+    </form>
+
+    <!-- Previsualización -->
+    <div class="idcard" id="previewCard">
+      <img src="logo.png" class="idcard-logo" alt="Logo">
+      <img id="prevFoto" class="idcard-foto" src="https://via.placeholder.com/120x120.png?text=Mascota" alt="Foto de la mascota">
+      <h2 id="prevNombre" class="idcard-name">Nombre Mascota</h2>
+      <p class="muted" id="prevPropietario">Propietario</p>
+      <p><strong>Especie:</strong> <span id="prevEspecie">—</span></p>
+      <p><strong>Sexo:</strong> <span id="prevSexo">—</span></p>
+      <p><strong>Raza:</strong> <span id="prevRaza">—</span></p>
+      <p><strong>Nacimiento:</strong> <span id="prevNacimiento">—</span></p>
+      <p><strong>Microchip / ID:</strong> <span id="prevMicrochip">—</span></p>
+
+      <!-- Vacunas en la tarjeta -->
+      <div class="idcard-vax">
+        <h4>Vacunas</h4>
+        <div class="idcard-grid idcard-grid--vax">
+          <p><strong id="pLblV1">1ª</strong><span id="pV1">—</span></p>
+          <p><strong id="pLblV2">2ª</strong><span id="pV2">—</span></p>
+          <p id="pRowV3"><strong id="pLblV3">3ª</strong><span id="pV3">—</span></p>
+          <p class="idcard-full"><strong>Antirrábica</strong><span id="pVR">—</span></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== CARNETS REGISTRADOS (lista) ===== -->
+  <section class="section" id="lista-carnets">
+    <div class="container">
+      <h2 class="section__title">Carnets registrados</h2>
+
+      <div class="card">
+        <form id="searchForm" class="flex between center-v" style="gap:12px; margin-bottom:12px;">
+          <input id="q" name="q" placeholder="Buscar por ID, nombre, propietario o microchip…" style="max-width:420px;">
+          <div class="flex" style="gap:8px">
+            <button class="btn" type="submit">Buscar</button>
+            <button class="btn" type="button" id="btnClear">Limpiar</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="table" style="width:100%">
+            <thead>
+              <tr>
+                <th style="white-space:nowrap;">ID</th>
+                <th>Mascota</th>
+                <th>Propietario</th>
+                <th>Especie</th>
+                <th>Sexo</th>
+                <th>Microchip/ID</th>
+                <th>Vacunas</th><!-- NUEVA COLUMNA -->
+                <th>Nacimiento</th>
+                <th>Foto</th>
+                <th>Creado</th>
+              </tr>
+            </thead>
+            <tbody id="tblCarnets">
+              <tr><td colspan="10" class="center muted">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex between center-v" style="margin-top:12px;">
+          <button class="btn" type="button" id="prevPage">← Anterior</button>
+          <span class="muted" id="pageInfo">—</span>
+          <button class="btn" type="button" id="nextPage">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container center">© 2025 Veterinaria Hogar Animal</div>
+  </footer>
+
+  <!-- =================== JS: PREVISUALIZACIÓN + GUARDADO =================== -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('frmCarnet');
+    const saveMsg = document.getElementById('saveMsg');
+
+    const f = {
+      propietario: document.getElementById('propietario'),
+      nombre:      document.getElementById('nombre'),
+      especie:     document.getElementById('especie'),
+      sexo:        document.getElementById('sexo'),
+      raza:        document.getElementById('raza'),
+      nacimiento:  document.getElementById('nacimiento'),
+      microchip:   document.getElementById('microchip'),
+      foto:        document.getElementById('foto'),
+      v1:          document.getElementById('v1'),
+      v2:          document.getElementById('v2'),
+      v3:          document.getElementById('v3'),
+      vr:          document.getElementById('vr')
+    };
+    const p = {
+      propietario: document.getElementById('prevPropietario'),
+      nombre:      document.getElementById('prevNombre'),
+      especie:     document.getElementById('prevEspecie'),
+      sexo:        document.getElementById('prevSexo'),
+      raza:        document.getElementById('prevRaza'),
+      nacimiento:  document.getElementById('prevNacimiento'),
+      microchip:   document.getElementById('prevMicrochip'),
+      foto:        document.getElementById('prevFoto'),
+      v1:          document.getElementById('pV1'),
+      v2:          document.getElementById('pV2'),
+      v3:          document.getElementById('pV3'),
+      vr:          document.getElementById('pVR')
+    };
+
+    const fmt = s => s ? new Date(s).toLocaleDateString() : '—';
+    const val = v => v && v.trim() ? v.trim() : '—';
+
+    function updatePreview(){
+      p.propietario.textContent = val(f.propietario.value);
+      p.nombre.textContent      = val(f.nombre.value);
+      p.especie.textContent     = val(f.especie.value);
+      p.sexo.textContent        = val(f.sexo.value);
+      p.raza.textContent        = val(f.raza.value);
+      p.nacimiento.textContent  = fmt(f.nacimiento.value);
+      p.microchip.textContent   = val(f.microchip.value);
+      p.v1.textContent          = fmt(f.v1.value);
+      p.v2.textContent          = fmt(f.v2.value);
+      p.v3.textContent          = fmt(f.v3.value);
+      p.vr.textContent          = fmt(f.vr.value);
+    }
+
+    ['input','change','keyup'].forEach(evt=>{
+      form.addEventListener(evt, e=>{ if(e.target.id!=='foto') updatePreview(); });
+    });
+
+    f.foto.addEventListener('change', ()=>{
+      const file = f.foto.files && f.foto.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = e => { p.foto.src = e.target.result; };
+      reader.readAsDataURL(file);
+    });
+
+    // Cargar local si existe (opcional)
+    (function(){
+      try{
+        const raw = localStorage.getItem('ha_carnet');
+        if(!raw) return;
+        const d = JSON.parse(raw) || {};
+        f.propietario.value = d.propietario || '';
+        f.nombre.value      = d.nombre || '';
+        f.especie.value     = d.especie || 'Perro';
+        f.sexo.value        = d.sexo || 'Macho';
+        f.raza.value        = d.raza || '';
+        f.nacimiento.value  = d.nacimiento || '';
+        f.microchip.value   = d.microchip || '';
+        if(d.foto) p.foto.src = d.foto;
+      }catch(_){}
+      updatePreview();
+    })();
+
+    // Guardar: local + servidor (si existe XAMPP)
+    const API_URL = "api/save_carnet.php";
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      saveMsg.textContent = 'Guardando...';
+
+      // localStorage (opcional)
+      const local = {
+        propietario: f.propietario.value,
+        nombre:      f.nombre.value,
+        especie:     f.especie.value,
+        sexo:        f.sexo.value,
+        raza:        f.raza.value,
+        nacimiento:  f.nacimiento.value,
+        microchip:   f.microchip.value,
+        v1: f.v1.value, v2: f.v2.value, v3: f.v3.value, vr: f.vr.value,
+        foto:        p.foto.src || null
+      };
+      localStorage.setItem('ha_carnet', JSON.stringify(local));
+
+      try{
+        const fd = new FormData(form);
+        const resp = await fetch(API_URL, { method:'POST', body: fd });
+        const txt = await resp.text();
+        let json; try{ json = JSON.parse(txt); }catch(e){ throw new Error('Respuesta no JSON: '+txt); }
+        if(!resp.ok || !json.ok) throw new Error(json.error || txt);
+        saveMsg.textContent = 'Guardado en sistema (ID: '+json.id+')';
+        alert('Carnet guardado ✔ (ID: '+json.id+')');
+      }catch(err){
+        console.error(err);
+        saveMsg.textContent = 'Guardado local ✔ (abre por http://localhost para guardar en servidor)';
+      }
+    });
+
+    updatePreview();
+  });
+  </script>
+
+  <!-- =================== JS: LISTA CON VACUNAS =================== -->
+  <script>
+(function(){
+  const tbody = document.getElementById('tblCarnets');
+  const qInput = document.getElementById('q');
+  const form = document.getElementById('searchForm');
+  const info = document.getElementById('pageInfo');
+  const prevBtn = document.getElementById('prevPage');
+  const nextBtn = document.getElementById('nextPage');
+  const clearBtn = document.getElementById('btnClear');
+
+  let limit = 10;
+  let offset = 0;
+  let total = 0;
+
+  function fmtDate(s){
+    if (!s) return '—';
+    const d = new Date(s);
+    return isNaN(d) ? s : d.toLocaleDateString();
+  }
+  function load(){
+    const q = qInput.value.trim();
+    const url = `api/list_carnets.php?q=${encodeURIComponent(q)}&limit=${limit}&offset=${offset}`;
+    tbody.innerHTML = `<tr><td colspan="10" class="center muted">Cargando…</td></tr>`;
+
+    fetch(url)
+      .then(r => r.text())
+      .then(t => {
+        if (!t) throw new Error('Respuesta vacía de la API');
+        let j;
+        try { j = JSON.parse(t); }
+        catch (e) { throw new Error('Respuesta no JSON: ' + t.slice(0,300)); }
+
+        if (!j.ok) throw new Error(j.error || 'Respuesta ok=false');
+        total = j.total || 0;
+        render(j.items || []);
+        renderPager();
+      })
+      .catch(err => {
+        tbody.innerHTML = `<tr><td colspan="10" class="center">${escapeHtml(String(err.message))}</td></tr>`;
+      });
+  }
+
+  function render(items){
+    if (!items.length) {
+      tbody.innerHTML = `<tr><td colspan="10" class="center muted">Sin resultados</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = items.map(r => {
+      const foto = r.foto_url ? `<a class="link" href="${r.foto_url}" target="_blank">Ver</a>` : '—';
+
+      // Vacunas en una sola celda
+      const vacunas = [
+        r.v1 ? `1ª: ${fmtDate(r.v1)}` : null,
+        r.v2 ? `2ª: ${fmtDate(r.v2)}` : null,
+        r.v3 ? `3ª: ${fmtDate(r.v3)}` : null,
+        r.vr ? `Antirrábica: ${fmtDate(r.vr)}` : null
+      ].filter(Boolean).join('<br>') || '—';
+
+      return `<tr>
+        <td><strong>${r.id}</strong></td>
+        <td>${escapeHtml(r.nombre_mascota || '')}</td>
+        <td>${escapeHtml(r.propietario || '')}</td>
+        <td>${escapeHtml(r.especie || '')}</td>
+        <td>${escapeHtml(r.sexo || '')}</td>
+        <td>${escapeHtml(r.microchip || '')}</td>
+        <td class="vax">${vacunas}</td>
+        <td>${fmtDate(r.nacimiento)}</td>
+        <td>${foto}</td>
+        <td>${fmtDate(r.creado_en)}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderPager(){
+    const page = Math.floor(offset / limit) + 1;
+    const pages = Math.max(1, Math.ceil(total / limit));
+    info.textContent = `Página ${page} de ${pages} · ${total} registro(s)`;
+    prevBtn.disabled = offset <= 0;
+    nextBtn.disabled = offset + limit >= total;
+  }
+
+  function escapeHtml(s){
+    return (s+'').replace(/[&<>"']/g, m => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[m]));
+  }
+
+  form.addEventListener('submit', e => { e.preventDefault(); offset = 0; load(); });
+  clearBtn.addEventListener('click', () => { qInput.value = ''; offset = 0; load(); });
+  prevBtn.addEventListener('click', () => { offset = Math.max(0, offset - limit); load(); });
+  nextBtn.addEventListener('click', () => { offset = offset + limit; load(); });
+
+  load();
+})();
+</script>
+
+  <!-- =================== JS: VACUNAS EN PREVIEW SEGÚN ESPECIE =================== -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Referencias del formulario (ya creadas arriba en otro bloque, reutilizamos si existen)
+  const f = {
+    especie: document.getElementById('especie'),
+    v1: document.getElementById('v1'),
+    v2: document.getElementById('v2'),
+    v3: document.getElementById('v3'),
+    vr: document.getElementById('vr')
+  };
+
+  const rowV3 = document.getElementById('rowV3');
+  const vaxNote = document.getElementById('vaxNote');
+  const lblV1 = document.getElementById('lblV1');
+  const lblV2 = document.getElementById('lblV2');
+  const lblV3 = document.getElementById('lblV3');
+  const pV1 = document.getElementById('pV1');
+  const pV2 = document.getElementById('pV2');
+  const pV3 = document.getElementById('pV3');
+  const pVR = document.getElementById('pVR');
+  const pLblV1 = document.getElementById('pLblV1');
+  const pLblV2 = document.getElementById('pLblV2');
+  const pLblV3 = document.getElementById('pLblV3');
+  const pRowV3 = document.getElementById('pRowV3');
+
+  const fmt = (s)=> s ? new Date(s).toLocaleDateString() : '—';
+
+  function syncVacunas(){
+    pV1.textContent = fmt(f.v1.value);
+    pV2.textContent = fmt(f.v2.value);
+    pV3.textContent = fmt(f.v3.value);
+    pVR.textContent = fmt(f.vr.value);
+  }
+
+  function setEsquemaBySpecies(){
+    const sp = (f.especie.value || '').toLowerCase();
+
+    if (sp === 'gato') {
+      rowV3.style.display = 'grid';
+      lblV3.parentElement.style.display = 'none';
+      pRowV3.style.display = 'none';
+
+      lblV1.textContent = '1ª (Triple felina)';
+      lblV2.textContent = '2ª (Triple felina)';
+      vaxNote.textContent = 'Esquema para gato: 1ª, 2ª (triple felina) y antirrábica.';
+      pLblV1.textContent = '1ª (TF)';
+      pLblV2.textContent = '2ª (TF)';
+    } else {
+      lblV3.parentElement.style.display = 'block';
+      rowV3.style.display = 'grid';
+      pRowV3.style.display = 'block';
+
+      lblV1.textContent = '1ª (Parvovirus)';
+      lblV2.textContent = '2ª (Hexavalente)';
+      lblV3.textContent = '3ª (Octavalente)';
+      vaxNote.textContent = 'Esquema para perro: 1ª, 2ª, 3ª polivalente y antirrábica.';
+      pLblV1.textContent = '1ª (PV)';
+      pLblV2.textContent = '2ª (HV)';
+      pLblV3.textContent = '3ª (OV)';
+    }
+    syncVacunas();
+  }
+
+  [f.v1,f.v2,f.v3,f.vr].forEach(el=>{
+    el.addEventListener('change', syncVacunas);
+    el.addEventListener('input',  syncVacunas);
+  });
+  f.especie.addEventListener('change', setEsquemaBySpecies);
+
+  setEsquemaBySpecies();
+  syncVacunas();
+});
+</script>
+
+</body>
+</html>

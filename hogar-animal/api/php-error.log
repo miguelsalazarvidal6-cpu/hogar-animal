@@ -1,0 +1,52 @@
+[07-Nov-2025 04:58:05 Europe/Berlin] PHP Warning:  require(conexion.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\hogar-animal\api\list_carnets.php on line 11
+[07-Nov-2025 04:58:05 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'conexion.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\hogar-animal\api\list_carnets.php:11
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\hogar-animal\api\list_carnets.php on line 11
+[07-Nov-2025 04:59:53 Europe/Berlin] PHP Warning:  require(conexion.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\hogar-animal\api\list_carnets.php on line 11
+[07-Nov-2025 04:59:53 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'conexion.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\hogar-animal\api\list_carnets.php:11
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\hogar-animal\api\list_carnets.php on line 11
+[07-Nov-2025 05:03:44 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'veterinaria' in C:\xampp\htdocs\hogar-animal\api\conexion.php:2
+Stack trace:
+#0 C:\xampp\htdocs\hogar-animal\api\conexion.php(2): PDO->__construct('mysql:host=loca...', 'root', '')
+#1 C:\xampp\htdocs\hogar-animal\api\list_carnets.php(11): require('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\hogar-animal\api\conexion.php on line 2
+[07-Nov-2025 05:17:54 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'veterinaria' in C:\xampp\htdocs\hogar-animal\api\conexion.php:2
+Stack trace:
+#0 C:\xampp\htdocs\hogar-animal\api\conexion.php(2): PDO->__construct('mysql:host=loca...', 'root', '')
+#1 C:\xampp\htdocs\hogar-animal\api\list_carnets.php(9): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\hogar-animal\api\conexion.php on line 2
+[07-Nov-2025 05:19:25 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'veterinaria' in C:\xampp\htdocs\hogar-animal\api\conexion.php:2
+Stack trace:
+#0 C:\xampp\htdocs\hogar-animal\api\conexion.php(2): PDO->__construct('mysql:host=loca...', 'root', '')
+#1 C:\xampp\htdocs\hogar-animal\api\save_carnet.php(9): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\hogar-animal\api\conexion.php on line 2
+[07-Nov-2025 05:19:32 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'veterinaria' in C:\xampp\htdocs\hogar-animal\api\conexion.php:2
+Stack trace:
+#0 C:\xampp\htdocs\hogar-animal\api\conexion.php(2): PDO->__construct('mysql:host=loca...', 'root', '')
+#1 C:\xampp\htdocs\hogar-animal\api\list_carnets.php(9): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\hogar-animal\api\conexion.php on line 2
+[07-Nov-2025 05:28:50 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'hogar-animal' in C:\xampp\htdocs\hogar-animal\api\conexion.php:12
+Stack trace:
+#0 C:\xampp\htdocs\hogar-animal\api\conexion.php(12): PDO->__construct('mysql:host=loca...', 'root', '', Array)
+#1 C:\xampp\htdocs\hogar-animal\api\list_carnets.php(9): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\hogar-animal\api\conexion.php on line 12
+[07-Nov-2025 05:28:53 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'hogar-animal' in C:\xampp\htdocs\hogar-animal\api\conexion.php:12
+Stack trace:
+#0 C:\xampp\htdocs\hogar-animal\api\conexion.php(12): PDO->__construct('mysql:host=loca...', 'root', '', Array)
+#1 C:\xampp\htdocs\hogar-animal\api\list_carnets.php(9): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\hogar-animal\api\conexion.php on line 12
+[07-Nov-2025 05:34:43 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1049] Unknown database 'hogar-animal' in C:\xampp\htdocs\hogar-animal\api\conexion.php:12
+Stack trace:
+#0 C:\xampp\htdocs\hogar-animal\api\conexion.php(12): PDO->__construct('mysql:host=loca...', 'root', '', Array)
+#1 C:\xampp\htdocs\hogar-animal\api\list_carnets.php(9): require_once('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown in C:\xampp\htdocs\hogar-animal\api\conexion.php on line 12

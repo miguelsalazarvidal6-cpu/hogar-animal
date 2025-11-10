@@ -1,0 +1,248 @@
+<!DOCTYPE html> <!-- Define que el documento es HTML5 -->
+<html lang="es"> <!-- Idioma principal: español -->
+<head>
+  <meta charset="UTF-8" /> <!-- Codificación para caracteres especiales -->
+  <meta name="viewport" content="width=device-width,initial-scale=1" /> <!-- Hace el sitio adaptable a móviles -->
+  <title>Servicios — Veterinaria Hogar Animal</title> <!-- Título que se muestra en la pestaña del navegador -->
+  <link rel="stylesheet" href="styles.css" /> <!-- Conecta el documento CSS -->
+</head>
+
+<body>
+  <!-- ========== ENCABEZADO (BARRA SUPERIOR) ========== -->
+  <header class="topbar">
+    <div class="container flex between center-v"> <!-- Contenedor principal del encabezado -->
+      
+      <!-- Logo + nombre -->
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Hogar Animal" class="logo"> <!-- Logo de la veterinaria -->
+        Veterinaria Hogar Animal
+      </a>
+
+      <!-- Menú de navegación -->
+      <nav class="nav">
+        <a href="index.html">Inicio</a> <!-- Enlace a la página principal -->
+        <a class="active" href="servicios.html">Servicios</a> <!-- Página actual -->
+        <a href="citas.html">Citas</a> <!-- Enlace para agendar citas -->
+        <a href="carnet.html">Carnet</a> <!-- Enlace al carnet virtual -->
+        <a href="consejos.html">Consejos</a> <!-- Enlace a la página de consejos -->
+        <a href="index.html#nosotros">Nosotros</a> <!-- Enlace interno a la sección “Nosotros” -->
+        <a href="index.html#contacto">Contacto</a> <!-- Enlace interno a “Contacto” -->
+      </nav>
+
+      <!-- Botón de acción con imagen -->
+      <a class="cta-img" href="citas.html" aria-label="Agendar cita">
+        <img src="btn-citas.png" alt="Agendar cita"> <!-- Imagen de botón -->
+      </a>
+    </div>
+  </header>
+
+  <!-- ========== CABECERA DE PÁGINA (TÍTULO) ========== -->
+  <section class="pagehead">
+    <div class="container">
+      <h1>Servicios</h1> <!-- Título principal de la página -->
+      <p class="muted">Consulta clínica, vacunación, peluquería y más.</p> <!-- Subtítulo -->
+    </div>
+  </section>
+
+  <!-- ========== CONTENIDO PRINCIPAL ========== -->
+  <main class="container section">
+    <!-- ====== Tarjetas con los servicios principales ====== -->
+    <div class="grid cards-3"> <!-- Contenedor con tres tarjetas en rejilla -->
+      <article class="card">
+        <h3>Consulta clínica</h3>
+        <p>Evaluación completa, diagnóstico y plan terapéutico.</p>
+        <ul class="list">
+          <li>Examen físico</li>
+          <li>Tratamiento</li>
+          <li>Seguimiento</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Vacunación y preventiva</h3>
+        <p>Calendarios actualizados y desparasitación.</p>
+        <ul class="list">
+          <li>Perros y gatos</li>
+          <li>Refuerzos</li>
+          <li>Consejería</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Peluquería</h3>
+        <p>Baño y corte con enfoque de bienestar.</p>
+        <ul class="list">
+          <li>Baño sanitario</li>
+          <li>Corte según raza</li>
+          <li>Uñas y oídos</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Botón centrado para agendar cita -->
+    <div class="center mt-24">
+      <a class="btn" href="citas.html">Agendar cita</a>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- ====== SECCIÓN DE VACUNAS Y DESPARASITACIÓN ====== -->
+    <section class="section" id="vacunas">
+      <div class="container">
+        <h2 class="section__title">Vacunas</h2>
+        <p class="muted">
+          Calendarios referenciales. La pauta final puede ajustarse según evaluación clínica, edad, peso y condición del paciente.
+        </p>
+
+        <!-- Dos tablas una al lado de la otra -->
+        <div class="grid cols-2 mt-24">
+          
+          <!-- ===== Calendario de vacunación canino ===== -->
+          <article class="card vax-card">
+            <h3>Calendario de vacunación canino</h3>
+            <table class="table vax-table"> <!-- Tabla para vacunas de perros -->
+              <thead>
+                <tr>
+                  <th style="width:26%">Edad</th>
+                  <th style="width:32%">Vacuna</th>
+                  <th>Observación / Previene</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>40–45 días (≈6 sem)</td>
+                  <td>Parvovirus + Coronavirus</td>
+                  <td>Inicio de esquema. Previene parvovirosis y coronavirus.</td>
+                </tr>
+                <tr>
+                  <td>60 días (8 sem)</td>
+                  <td>Polivalente <strong>Hexavalente</strong></td>
+                  <td>Refuerzo: parvovirus, moquillo, hepatitis, leptospira, parainfluenza.</td>
+                </tr>
+                <tr>
+                  <td>75 días (10 sem)</td>
+                  <td>Polivalente <strong>Octavalente</strong></td>
+                  <td>Tercer refuerzo polivalente.</td>
+                </tr>
+                <tr>
+                  <td>90 días (12 sem)</td>
+                  <td><strong>Rabia</strong></td>
+                  <td>Primera dosis antirrábica.</td>
+                </tr>
+                <tr class="annual-row">
+                  <td><strong>Anual</strong></td>
+                  <td>Polivalente + Rabia + Tos de perrera</td>
+                  <td>Refuerzos anuales durante toda la vida.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="muted" style="margin-top:8px">Mantener refuerzos y control clínico periódico.</p>
+          </article>
+
+          <!-- ===== Calendario de vacunación felino ===== -->
+          <article class="card vax-card">
+            <h3>Calendario de vacunación felino</h3>
+            <table class="table vax-table"> <!-- Tabla para gatos -->
+              <thead>
+                <tr>
+                  <th style="width:26%">Edad</th>
+                  <th style="width:32%">Vacuna</th>
+                  <th>Previene</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>60 días</td>
+                  <td><strong>Triple felina</strong></td>
+                  <td>Panleucopenia, Calicivirus, Rinotraqueítis.</td>
+                </tr>
+                <tr>
+                  <td>90 días</td>
+                  <td><strong>Triple felina</strong> (refuerzo)</td>
+                  <td>Refuerzo del esquema básico.</td>
+                </tr>
+                <tr>
+                  <td>120 días</td>
+                  <td><strong>Rabia</strong></td>
+                  <td>Antirrábica.</td>
+                </tr>
+                <tr class="annual-row">
+                  <td><strong>Anual</strong></td>
+                  <td><strong>Triple felina + Rabia</strong></td>
+                  <td>Refuerzos anuales.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="muted" style="margin-top:8px">
+              “Las vacunas no curan, previenen”. Mantén el calendario al día.
+            </p>
+          </article>
+        </div>
+
+        <!-- ===== Consejos adicionales sobre vacunación ===== -->
+        <aside class="vax-advice">
+          <div class="vax-advice__icon" aria-hidden="true">📝</div> <!-- Icono decorativo -->
+          <div class="vax-advice__body">
+            <h3>Recomendaciones del esquema de vacunación</h3>
+            <ul class="list">
+              <li>
+                Cumplir el esquema con un margen no mayor a <strong>dos días</strong> para garantizar buena inmunidad.
+              </li>
+              <li>
+                Si hay un retraso de <strong>uno a dos meses</strong>, se debe <strong>reiniciar nuevamente el esquema</strong>.
+              </li>
+            </ul>
+            <p class="muted" style="margin-top:8px">
+              Las indicaciones específicas pueden variar según evaluación clínica individual.
+            </p>
+          </div>
+        </aside>
+
+        <!-- ===== Tabla de desparasitación ===== -->
+        <article class="card vax-card mt-24" id="desparasitacion">
+          <h3>Desparasitación</h3>
+          <table class="table depara-table">
+            <thead>
+              <tr>
+                <th style="width:26%">Etapa / Edad</th>
+                <th style="width:32%">Frecuencia / Pauta</th>
+                <th>Notas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Neonatos</td>
+                <td>Iniciar a los <strong>15 días</strong> de vida</td>
+                <td>Primera desparasitación interna.</td>
+              </tr>
+              <tr>
+                <td>15 días → 6 meses</td>
+                <td>Cada <strong>30 días</strong></td>
+                <td>Control de parásitos intestinales frecuentes en cachorros y gatitos.</td>
+              </tr>
+              <tr>
+                <td>≥ 6 meses</td>
+                <td>Cada <strong>3–6 meses</strong></td>
+                <td>Según criterio del médico veterinario y nivel de exposición.</td>
+              </tr>
+              <tr>
+                <td>Parásitos externos</td>
+                <td>Pauta específica</td>
+                <td>Pulgas/garrapatas según producto y estación; indicar en consulta.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="muted" style="margin-top:8px">
+            Producto y dosis dependen de <strong>peso</strong>, <strong>edad</strong> y <strong>estado clínico</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+    <!-- ===================================================== -->
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========== -->
+  <footer class="footer">
+    <div class="container center">© 2025 Veterinaria Hogar Animal</div> <!-- Derechos reservados -->
+  </footer>
+</body>
+</html>

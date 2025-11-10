@@ -1,0 +1,149 @@
+<!DOCTYPE html> <!-- Indica que este documento está escrito en HTML5 -->
+<html lang="es"> <!-- Define el idioma principal como español -->
+<head>
+  <meta charset="UTF-8" /> <!-- Soporte para caracteres especiales como tildes y eñes -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Ajusta el diseño para dispositivos móviles -->
+  <title>Veterinaria Hogar Animal</title> <!-- Título que se muestra en la pestaña del navegador -->
+  <link rel="stylesheet" href="styles.css" /> <!-- Vincula la hoja de estilos externa -->
+</head>
+
+<body>
+  <!-- ================== ENCABEZADO (NAVBAR) ================== -->
+  <header class="topbar">
+    <div class="container flex between center-v"> <!-- Contenedor principal del encabezado -->
+
+      <!-- Logo y nombre de la veterinaria -->
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Hogar Animal" class="logo"> <!-- Imagen del logo -->
+        Veterinaria Hogar Animal <!-- Nombre visible -->
+      </a>
+
+      <!-- Menú de navegación -->
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="citas.html">Citas</a>
+        <a href="carnet.html">Carnet</a>
+        <a class="active" href="consejos.html">Consejos</a> <!-- Página actual -->
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+
+      <!-- Botón visual (llamada a la acción para agendar cita) -->
+      <a class="cta-img" href="citas.html" aria-label="Agendar cita">
+        <img src="btn-citas.png" alt="Agendar cita"> <!-- Imagen del botón -->
+      </a>
+    </div>
+  </header>
+
+  <!-- ================== SECCIÓN HERO (CABECERA VISUAL) ================== -->
+  <section class="hero">
+    <div class="container hero__content"> <!-- Contenedor del texto principal -->
+      <h1>Cuidamos a tus mascotas con amor y tecnología</h1> <!-- Título llamativo -->
+      <p>Salud, prevención, estética y bienestar en un solo lugar.</p> <!-- Subtítulo descriptivo -->
+      <div class="hero__cta">
+        <a class="btn" href="servicios.html">Ver servicios</a> <!-- Botón principal -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== CONTENIDO PRINCIPAL ================== -->
+  <main class="container section tips-page">
+
+    <!-- INTRODUCCIÓN DE LA SECCIÓN DE CONSEJOS -->
+    <div class="tip-intro card">
+      <div class="tip-intro__icon" aria-hidden="true">🐾</div> <!-- Icono decorativo -->
+      <div>
+        <h2 class="section__title" style="margin:0">Consejos y recomendaciones</h2> <!-- Título de la sección -->
+        <p class="muted" style="margin:.25rem 0 0">
+          Guía práctica de cuidados diarios. La aplicación puede variar según la evaluación clínica individual.
+        </p>
+      </div>
+    </div>
+
+    <!-- ================== REJILLA DE TARJETAS DE CONSEJOS ================== -->
+    <div class="tips-grid mt-24"> <!-- Contenedor en forma de cuadrícula -->
+
+      <!-- Consejo 1 -->
+      <article class="tip-card">
+        <div class="tip-icon">💧</div> <!-- Icono visual -->
+        <h3>Agua y bebederos</h3>
+        <p>Cambie el agua de los bebederos <strong>a diario</strong>, lavando el recipiente previamente para evitar el crecimiento de microorganismos, especialmente en temporadas de calor.</p>
+      </article>
+
+      <!-- Consejo 2 -->
+      <article class="tip-card">
+        <div class="tip-icon">🌬️</div>
+        <h3>Viento y humo</h3>
+        <p>En épocas de <strong>viento y humo</strong>, evite actividades al aire libre (paseos o juegos). La exposición constante puede ocasionar <strong>irritación ocular</strong> y complicaciones como ojo de cereza, úlceras corneales o conjuntivitis.</p>
+      </article>
+
+      <!-- Consejo 3 -->
+      <article class="tip-card">
+        <div class="tip-icon">🍼</div>
+        <h3>Hidratación en cachorros (mito)</h3>
+        <p>Es falso que el agua en las primeras semanas cause <em>ascitis</em>. Los cachorros deben tener <strong>agua disponible siempre</strong> para una correcta hidratación.</p>
+      </article>
+
+      <!-- Consejo 4 -->
+      <article class="tip-card">
+        <div class="tip-icon">🧯</div>
+        <h3>Intoxicaciones</h3>
+        <p>Ante sospecha de <strong>intoxicación</strong> (alimentos descompuestos o tóxicos), acuda al veterinario. Si no fuera posible, el <strong>carbón activado</strong> (jarabe) puede ser una medida inicial; no sustituye la atención profesional y su uso debe ser orientado por un veterinario.</p>
+      </article>
+
+      <!-- Consejo 5 -->
+      <article class="tip-card">
+        <div class="tip-icon">🧺</div>
+        <h3>Almacenamiento del alimento</h3>
+        <p>Conserve el alimento balanceado en <strong>envases herméticos</strong>, lejos de la luz solar directa y de la <strong>humedad</strong> para preservar su calidad.</p>
+      </article>
+
+      <!-- Consejo 6 -->
+      <article class="tip-card">
+        <div class="tip-icon">🐱</div>
+        <h3>Esterilización felina</h3>
+        <p>La <strong>esterilización</strong> previene enfermedades, mejora el bienestar y contribuye a evitar la sobrepoblación.</p>
+      </article>
+
+      <!-- Consejo 7 -->
+      <article class="tip-card">
+        <div class="tip-icon">✂️</div>
+        <h3>Cuidado del pelaje</h3>
+        <p>Perros y gatos tienen gran parte del cuerpo cubierto de <strong>pelaje</strong>. Mantenga una rutina de <strong>baño, peluquería y cepillado</strong> acorde al tipo de pelo.</p>
+      </article>
+
+      <!-- Consejo 8 -->
+      <article class="tip-card">
+        <div class="tip-icon">🌿</div>
+        <h3>Bolas de pelo en gatos</h3>
+        <p>El acicalado provoca ingestión de pelo. Facilite <strong>fibra</strong> (pasto gatera). Si vive en departamento sin acceso a fibra natural, pueden usarse <strong>laxantes específicos para felinos</strong> bajo orientación veterinaria.</p>
+      </article>
+
+      <!-- Consejo 9 -->
+      <article class="tip-card">
+        <div class="tip-icon">🐜</div>
+        <h3>Ectoparásitos</h3>
+        <p>Prevenga la infestación por <strong>pulgas y garrapatas</strong> (en perros) y <strong>pulgas</strong> (en gatos). Pueden transmitir enfermedades graves. Siga el esquema preventivo indicado por su veterinario.</p>
+      </article>
+    </div>
+
+    <!-- ================== RECORDATORIO FINAL ================== -->
+    <aside class="tip-note tip-callout mt-24">
+      <div class="tip-icon tip-icon--info">ℹ️</div> <!-- Icono informativo -->
+      <div>
+        <h4 style="margin:0 0 6px">Recuerda</h4>
+        <p>Estas recomendaciones son generales y <strong>no reemplazan</strong> la consulta con un profesional. Si observas síntomas o conductas inusuales, acude a tu veterinario de confianza.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ================== PIE DE PÁGINA ================== -->
+  <footer class="footer">
+    <div class="container center">
+      © 2025 Veterinaria Hogar Animal — Todos los derechos reservados
+    </div>
+  </footer>
+</body>
+</html>

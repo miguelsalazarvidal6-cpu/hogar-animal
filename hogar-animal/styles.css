@@ -1,0 +1,335 @@
+/* =========================================
+   STYLES.CSS — Tema claro con negro + verdes del logo
+   Veterinaria Hogar Animal
+   ========================================= */
+
+/* ---------- PALETA ---------- */
+:root{
+  /* Fondos y superficies principales */
+  --bg:#f6fbf7;        /* fondo general claro */
+  --surface:#ffffff;   /* color base de formularios y contenedores */
+  --card:#ffffff;      /* color base de tarjetas */
+
+  /* Colores de texto */
+  --black:#000000;     /* negro puro */
+  --text:#0a0a0a;      /* texto principal ligeramente suavizado */
+  --muted:#4f6a5b;     /* texto secundario verdoso/grisáceo */
+
+  /* Tonos verdes del logo institucional */
+  --primary:#0f9440;      /* verde principal (bosque) */
+  --primary-600:#0b7f37;  /* verde más oscuro para hover */
+  --accent:#a6c93a;       /* verde lima de acento */
+
+  /* Elementos visuales */
+  --border:#cfe4d2;       /* bordes suaves verdosos */
+  --shadow:0 10px 26px rgba(0,0,0,.08);  /* sombra general */
+  --radius:16px;          /* borde redondeado estándar */
+
+  /* Colores específicos para la barra de navegación */
+  --nav-bg:#0b3b22;       /* verde muy oscuro para header */
+  --nav-text:#ffffff;     /* texto claro en el menú */
+}
+
+/* ---------- BASE ---------- */
+*{box-sizing:border-box} /* garantiza que padding y border se incluyan en el tamaño total */
+html,body{margin:0;padding:0} /* elimina márgenes por defecto */
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; /* tipografía moderna */
+  background:
+    radial-gradient(900px 380px at 70% -10%, rgba(15,148,64,.08), transparent 70%), /* degradado radial decorativo */
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); /* degradado vertical claro */
+  color:var(--text);
+  line-height:1.6;
+  position:relative;
+}
+
+/* Marca de agua del LOGO en TODAS las páginas (esquina inferior derecha) */
+body::after{
+  content:"";
+  position:fixed;
+  inset:auto -70px -70px auto; /* posición esquina inferior derecha */
+  width:420px;height:420px;
+  opacity:.06; /* transparencia baja */
+  pointer-events:none; /* no interfiere con clics */
+  background:url('logo.png') center/contain no-repeat;
+  transform:rotate(-10deg); /* rotación ligera */
+  z-index:0; /* detrás de todo */
+}
+
+/* Clases utilitarias para layout */
+.container{width:min(1100px,92%);margin:auto;position:relative;z-index:1}
+.flex{display:flex}
+.between{justify-content:space-between}
+.center{text-align:center}
+.center-v{align-items:center}
+.mt-24{margin-top:24px}
+.gap-12{gap:12px}
+
+/* ---------- HEADER / NAV (verde oscuro) ---------- */
+.topbar{
+  position:sticky; top:0; z-index:10; /* siempre visible arriba */
+  background:var(--nav-bg);
+  border-bottom:2px solid rgba(255,255,255,.08);
+  box-shadow:0 6px 16px rgba(0,0,0,.12);
+}
+.brand{
+  color:#fff; font-weight:800; text-decoration:none; font-size:1.06rem;
+  display:flex; gap:10px; align-items:center; /* logo + texto alineados */
+}
+.logo{
+  height:46px; width:46px; border-radius:12px;
+  border:1px solid rgba(255,255,255,.18);
+  background:#fff; /* borde blanco alrededor del logo */
+}
+.nav a{
+  color:var(--nav-text);
+  text-decoration:none;
+  margin-left:16px; padding:10px 12px; border-radius:10px;
+  transition:background .16s ease, color .16s ease; /* efecto suave al pasar el cursor */
+}
+.nav a:hover{background:rgba(255,255,255,.10)} /* fondo claro al pasar */
+.nav a.active {
+  background: var(--primary); /* resalta la página activa */
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+}
+
+/* ---------- CTA (botón imagen fijo en header) ---------- */
+.cta-img img{
+  height:60px;               /* tamaño más grande para destacar */
+  display:block;
+  border-radius:20px;        /* esquinas redondeadas */
+  background:transparent;    /* sin fondo adicional */
+  border:none;               /* sin borde */
+  box-shadow:none;           /* sin sombra */
+  transition:transform .2s ease; /* animación suave al hacer hover */
+}
+.cta-img img:hover{ transform:scale(1.06); } /* agranda levemente */
+
+/* ---------- HERO (sección principal de portada) ---------- */
+.hero{
+  background:
+    linear-gradient(180deg, rgba(166,201,58,.16), transparent 60%), /* brillo verde */
+    linear-gradient(180deg, #ffffff 0%, #f7fcf8 100%);
+  color:var(--text);
+  padding:84px 0;
+  border-bottom:2px solid var(--primary);
+}
+.hero__content{max-width:800px}
+.hero h1{
+  font-size:2.25rem; margin:0 0 8px; color:var(--black);
+}
+.hero p{color:#2e463a; margin:0 0 16px}
+.hero__cta{margin-top:8px}
+
+/* ---------- BOTONES GENERALES ---------- */
+.btn{
+  display:inline-block;
+  background:var(--primary);
+  color:#ffffff;
+  font-weight:800;
+  padding:14px 24px;
+  border-radius:12px;
+  text-decoration:none;
+  border:none;
+  box-shadow:0 8px 18px rgba(15,148,64,.20); /* sombra verde */
+  transition:background .2s ease, transform .2s ease;
+}
+.btn:hover{ background:var(--primary-600); transform:translateY(-2px) } /* efecto al pasar el cursor */
+
+.link{color:var(--primary); text-decoration:none}
+.link:hover{text-decoration:underline}
+
+/* ---------- SECCIONES / TARJETAS ---------- */
+.section{padding:42px 0}
+.section__title{font-size:1.7rem; margin:0 0 8px; color:var(--black)}
+.muted{color:var(--muted)} /* texto gris/verde apagado */
+.grid{display:grid; gap:18px}
+.cols-2{grid-template-columns:repeat(2,1fr)} /* dos columnas iguales */
+.cards-3{grid-template-columns:repeat(3,1fr)} /* tres tarjetas por fila */
+
+.card{
+  background:var(--card);
+  border:2px solid rgba(15,148,64,.18);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  transition:border-color .2s ease;
+}
+.card:hover{ border-color:var(--primary-600) } /* resalta al pasar */
+.card h3{ margin-top:0; color:var(--black) }
+
+/* ---------- LISTAS ---------- */
+.list{margin:0; padding-left:18px}
+.list li{margin:6px 0}
+
+/* ---------- FORMULARIOS ---------- */
+.form{
+  background:var(--surface);
+  border:2px solid rgba(15,148,64,.18);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+label{display:block;font-weight:700;margin-bottom:6px;color:var(--black)}
+input,select,textarea{
+  width:100%; padding:12px; border-radius:10px;
+  border:1px solid var(--border); background:#fff; color:var(--text);
+  outline:none; transition:border-color .2s ease, box-shadow .2s ease
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(15,148,64,.15) /* halo verde al enfocar */
+}
+
+/* ---------- MAPA ---------- */
+.map{
+  width:100%; height:260px;
+  border:2px solid rgba(15,148,64,.25);
+  border-radius:12px;
+}
+
+/* ---------- TABLAS (Vacunas/Desparas.) ---------- */
+.table{border-collapse:collapse; width:100%; outline:2px solid rgba(15,148,64,.18)}
+.table th,.table td{border:1.8px solid var(--border); padding:12px; vertical-align:top}
+.table thead th{
+  background:#eff7f0; color:var(--black); font-weight:900;
+  border-color:rgba(15,148,64,.35)
+}
+.table tbody tr:nth-child(even) td{background:#fbfdfc} /* filas alternadas */
+.vax-table .annual-row td{
+  background:#f2f9e1; border-color:rgba(166,201,58,.45); font-weight:700
+}
+
+/* ---------- CONSEJOS ---------- */
+.tips-page .card{background:#fff}
+.tip-card{
+  border:2px solid rgba(15,148,64,.2);
+  border-radius:16px;
+  background:#ffffff;
+  box-shadow:var(--shadow);
+  padding:16px 18px;
+  min-height:160px;
+  transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.tip-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--primary);
+  box-shadow:0 10px 28px rgba(0,0,0,.12);
+}
+.tip-icon{
+  width:38px;height:38px;display:grid;place-items:center;
+  border-radius:12px;font-size:1.05rem;
+  background:#eef7ef;border:1px solid rgba(15,148,64,.20);
+  margin-bottom:10px;
+}
+.tip-card h3{
+  margin:0 0 6px; padding-bottom:6px;
+  border-bottom:1px solid rgba(15,148,64,.18);
+  color:var(--black)
+}
+.tip-card p{margin:0}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  border-top:2px solid rgba(15,148,64,.25);
+  padding:24px 0; color:var(--muted);
+  background:linear-gradient(0deg,#ffffff 0%, var(--bg) 100%);
+}
+
+/* ---------- RESPONSIVE (adaptaciones móviles) ---------- */
+@media (max-width:900px){
+  .cols-2{grid-template-columns:1fr}
+  .cards-3{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:1.9rem}
+}
+@media (max-width:600px){
+  .cards-3{grid-template-columns:1fr}
+  .nav a{margin-left:8px;padding:8px 10px}
+  .cta-img img{height:54px}
+}
+
+/* ---------- CARNET VIRTUAL: FORMULARIO + PREVISUALIZACIÓN ---------- */
+.carnet-page{
+  display:grid;
+  grid-template-columns:minmax(340px, 1fr) minmax(380px, 520px);
+  gap:24px;
+  align-items:start;
+}
+
+/* Tarjeta de presentación del carnet */
+.idcard{
+  position:relative;
+  background:#ffffff;
+  border:2px solid rgba(15,148,64,.18);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 10px 26px rgba(0,0,0,.08);
+  overflow:hidden;
+}
+
+/* Logo en la tarjeta (arriba a la izquierda) */
+.idcard-logo{
+  position:absolute;
+  top:14px; left:14px;
+  width:68px; height:68px;
+  border-radius:12px;
+  border:1px solid rgba(15,148,64,.25);
+  background:#fff;
+  object-fit:contain;
+}
+
+/* Contenedor para la foto de la mascota */
+.idcard-photo-wrap{
+  width:220px; height:220px;
+  margin:24px auto 12px auto;
+  border-radius:18px;
+  padding:6px;
+  background:linear-gradient(180deg, #fff, #f6fbf7);
+  border:2px solid rgba(15,148,64,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 6px 14px rgba(0,0,0,.06);
+  display:grid; place-items:center;
+}
+.idcard-foto{
+  width:100%; height:100%;
+  object-fit:cover; /* ajusta y recorta proporcionalmente */
+  border-radius:12px;
+}
+
+/* Nombre principal en la tarjeta */
+.idcard-name{
+  margin:8px 0 2px 0;
+  font-size:1.4rem;
+  color:#0a0a0a;
+  text-align:center;
+}
+#prevPropietario{ text-align:center; margin:0 0 10px 0; }
+
+/* Organización de los campos dentro del carnet */
+.idcard-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px 16px;
+  margin-top:8px;
+}
+.idcard-grid p{
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap:8px;
+  margin:0;
+  padding:10px 12px;
+  border:1px solid rgba(15,148,64,.15);
+  border-radius:10px;
+  background:#fbfdfc;
+}
+.idcard-grid p strong{ color:#0f9440; } /* etiqueta verde */
+.idcard-grid p.idcard-full{
+  grid-column:1 / -1; /* ocupa ambas columnas */
+}
+
+/* Diseño responsive: apila el formulario y la tarjeta */
+@media (max-width: 900px){
+  .carnet-page{ grid-template-columns:1fr; }
+}

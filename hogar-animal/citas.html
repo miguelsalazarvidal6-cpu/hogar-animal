@@ -1,0 +1,176 @@
+<!DOCTYPE html> <!-- Define el tipo de documento: HTML5 -->
+<html lang="es"> <!-- El contenido está en español -->
+<head>
+  <meta charset="UTF-8" /> <!-- Codificación de caracteres (permite tildes y ñ) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Diseño adaptable a móviles -->
+  <title>Agendar Citas — Veterinaria Hogar Animal</title> <!-- Título de la pestaña del navegador -->
+  <link rel="stylesheet" href="styles.css" /> <!-- Enlace al archivo CSS externo -->
+</head>
+
+<body>
+  <!-- ================== CABECERA / MENÚ SUPERIOR ================== -->
+  <header class="topbar">
+    <div class="container flex between center-v"> <!-- Contenedor flexible para alinear elementos -->
+      
+      <!-- Logo + nombre de la veterinaria -->
+      <a class="brand" href="index.html">
+        <img src="logo.png" class="logo" alt="Logo" /> <!-- Imagen del logo -->
+        Veterinaria Hogar Animal <!-- Texto del nombre -->
+      </a>
+
+      <!-- Menú de navegación -->
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a class="active" href="citas.html">Citas</a> <!-- Página activa -->
+        <a href="carnet.html">Carnet</a>
+        <a href="consejos.html">Consejos</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+
+      <!-- Botón gráfico de acción (CTA) para agendar cita) -->
+      <a class="cta-img" href="citas.html" aria-label="Agendar cita">
+        <img src="btn-citas.png" alt="Agendar cita" />
+      </a>
+    </div>
+  </header>
+
+  <!-- ================== ENCABEZADO DE LA PÁGINA ================== -->
+  <section class="pagehead">
+    <div class="container">
+      <h1>Agendar cita</h1> <!-- Título principal -->
+      <p class="muted">
+        Horario de atención: <strong>08:00–20:30</strong> · Máximo <strong>2 citas por día</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================== CONTENIDO PRINCIPAL ================== -->
+  <main class="container section">
+    <div class="grid cols-2"> <!-- Estructura de dos columnas -->
+
+      <!-- ========== FORMULARIO DE CITA ========== -->
+      <form class="form" id="frmCita"> <!-- Formulario identificado con ID para JS -->
+        <h3 style="margin-top:0">Datos de la cita</h3>
+
+        <!-- Campos del formulario -->
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" name="nombre" required /> <!-- Campo obligatorio -->
+
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" required />
+
+        <label for="mascota">Nombre de la mascota</label>
+        <input id="mascota" name="mascota" required />
+
+        <!-- Selección del servicio -->
+        <label for="servicio">Servicio</label>
+        <select id="servicio" name="servicio" required>
+          <option value="Consulta">Consulta</option>
+          <option value="Vacunación">Vacunación</option>
+          <option value="Desparasitación">Desparasitación</option>
+          <option value="Peluquería">Peluquería</option>
+        </select>
+
+        <!-- Fecha y hora en formato de cuadrícula -->
+        <div class="grid cols-2 gap-12">
+          <div>
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required /> <!-- Selector de fecha -->
+          </div>
+          <div>
+            <label for="hora">Hora</label>
+            <input id="hora" name="hora" type="time" required /> <!-- Selector de hora -->
+          </div>
+        </div>
+
+        <!-- Botón para enviar -->
+        <button class="btn" type="submit" id="btnAgendar">Agendar</button>
+        <!-- Mensaje dinámico de estado (éxito o error) -->
+        <small class="muted" id="msg" style="margin-left:10px;"></small>
+      </form>
+
+      <!-- ========== COLUMNA DERECHA: INFORMACIÓN ========== -->
+      <div class="card">
+        <h3>Cómo funciona</h3>
+        <ol class="list"> <!-- Lista ordenada de pasos -->
+          <li>El sistema valida horario y disponibilidad para la fecha elegida.</li>
+          <li>Si hay cupo, registra la cita en la base de datos.</li>
+          <li>Abre WhatsApp con los datos listos para enviar a la veterinaria.</li>
+        </ol>
+        <p class="muted">
+          * Recibirás confirmación por WhatsApp al número <strong>+59171666392</strong>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================== PIE DE PÁGINA ================== -->
+  <footer class="footer">
+    <div class="container center">
+      © 2025 Veterinaria Hogar Animal — Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- ================== SCRIPT PARA AGENDAR LA CITA ================== -->
+  <script>
+  (function(){
+    // Captura de elementos del DOM
+    const frm  = document.getElementById('frmCita'); // Formulario
+    const msg  = document.getElementById('msg');     // Elemento para mostrar mensajes
+    const btn  = document.getElementById('btnAgendar'); // Botón de envío
+
+    // --- Función para validar el horario permitido ---
+    function horarioOk(hhmm){
+      if(!hhmm) return false;
+      const [h,m] = hhmm.split(':').map(Number); // Separa horas y minutos
+      const total = h*60 + m; // Convierte a minutos totales
+      const min = 8*60;       // 08:00 (en minutos)
+      const max = 20*60 + 30; // 20:30 (en minutos)
+      return total >= min && total <= max; // Devuelve true si está dentro del rango
+    }
+
+    // --- Evento al enviar el formulario ---
+    frm.addEventListener('submit', async (e) => {
+      e.preventDefault(); // Evita que se recargue la página
+      msg.textContent = ''; // Limpia mensajes previos
+      const fd = new FormData(frm); // Crea objeto con los datos del formulario
+
+      // Validación cliente: verifica que la hora esté dentro del rango
+      if(!horarioOk(fd.get('hora'))){
+        msg.textContent = 'Elige una hora entre 08:00 y 20:30.';
+        return;
+      }
+
+      // Desactiva el botón mientras se procesa
+      btn.disabled = true;
+      btn.textContent = 'Agendando...';
+
+      try {
+        // Envía los datos al servidor PHP
+        const r = await fetch('api/save_cita.php', { method:'POST', body: fd });
+        const j = await r.json(); // Convierte respuesta a JSON
+
+        // Analiza la respuesta del servidor
+        if(!j.ok){
+          msg.textContent = (j.error || 'No se pudo agendar').toString();
+        }else{
+          msg.textContent = 'Cita registrada. Abriendo WhatsApp...';
+          if(j.wa){ window.open(j.wa, '_blank'); } // Abre enlace a WhatsApp
+          frm.reset(); // Limpia el formulario
+        }
+
+      } catch (err){
+        // Captura errores de conexión o servidor
+        msg.textContent = 'Error de red o servidor: ' + err.message;
+      } finally {
+        // Reactiva el botón al final del proceso
+        btn.disabled = false;
+        btn.textContent = 'Agendar';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
